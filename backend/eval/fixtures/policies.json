@@ -1,0 +1,130 @@
+[
+  [
+    "market",
+    "Park bookings open 60 days before the date.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-west"
+  ],
+  [
+    "amplified",
+    "Amplified sound needs a separate application from the park booking.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-west"
+  ],
+  [
+    "sound-office",
+    "For events on or after May 1, send the sound application to the Culture Desk.",
+    "notices",
+    "2026-05-01",
+    null,
+    "alder-west"
+  ],
+  [
+    "sound-office",
+    "Through April 30, send the sound application to the Events Desk.",
+    "notices",
+    "2026-01-01",
+    "2026-04-30",
+    "alder-west"
+  ],
+  [
+    "tents",
+    "Tents larger than 20 square metres need a layout attached.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-west"
+  ],
+  [
+    "power",
+    "For park power, list each device and its rated load in the booking.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-west"
+  ],
+  [
+    "market",
+    "East district permits are issued by the Community Office.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-east"
+  ],
+  [
+    "sound-office",
+    "East district sound applications go to the Community Office.",
+    "notices",
+    "2026-01-01",
+    null,
+    "alder-east"
+  ],
+  [
+    "cleanup",
+    "Put a steward's contact on the cleanup plan.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-west"
+  ],
+  [
+    "food",
+    "Food stalls use a separate form from the market booking.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-west"
+  ],
+  [
+    "hours",
+    "Park markets end by 7 p.m. in Alder West.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-west"
+  ],
+  [
+    "hours",
+    "Park markets end by 8 p.m. in Alder East.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-east"
+  ],
+  [
+    "access",
+    "Leave the stone gate open on the approved site plan.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-west"
+  ],
+  [
+    "closure",
+    "Street closures are reviewed by the Roads Desk.",
+    "notices",
+    "2026-01-01",
+    null,
+    "alder-west"
+  ],
+  [
+    "food",
+    "East district stall applications are listed in the spring packet.",
+    "notices",
+    "2026-03-01",
+    null,
+    "alder-east"
+  ],
+  [
+    "access",
+    "A temporary accessible entry is marked on the layout.",
+    "parks",
+    "2026-01-01",
+    null,
+    "alder-east"
+  ]
+]
