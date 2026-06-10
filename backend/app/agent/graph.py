@@ -25,7 +25,9 @@ class State(TypedDict):
     redrafts: NotRequired[int]
 
 
-def build(local, notices, top=3, generator=draft):
+def build(local, notices, top=3, generator=draft, corrections=1, redrafts=1):
+    if corrections not in (0, 1) or redrafts not in (0, 1):
+        raise ValueError("A run allows at most one correction and one redraft.")
     def gate(s):
         q = s["question"].casefold()
         topics = terms(q)
@@ -67,19 +69,19 @@ def build(local, notices, top=3, generator=draft):
             status = "source_unavailable" if "notice_unavailable" in events else "no_evidence"
             return {"status": status, "answer": HOLD, "citations": [], "events": events}
         rows = checked(generator(facts), facts)
-        redrafts = 0
-        if not rows and s["mode"] == "full":
-            redrafts = 1
+        edits = 0
+        if not rows and s["mode"] == "full" and redrafts:
+            edits = 1
             rows = checked(generator(facts), facts)
             events += ["redraft"]
         if not rows:
             return {"status": "unsupported_draft", "answer": HOLD, "citations": [],
-                    "redrafts": redrafts, "events": events}
+                    "redrafts": edits, "events": events}
         text = " ".join(row["claim"] for row in rows)
         if missing:
             text += " Still open: " + ", ".join(missing) + ". " + HOLD
         return {"status": "partial" if missing else "supported", "answer": text,
-                "citations": citations, "redrafts": redrafts, "events": events + ["checked"]}
+                "citations": citations, "redrafts": edits, "events": events + ["checked"]}
 
     graph = StateGraph(State)
     graph.add_node("gate", gate)
@@ -88,7 +90,7 @@ def build(local, notices, top=3, generator=draft):
     graph.add_node("answer", answer)
     graph.add_edge(START, "gate")
     graph.add_conditional_edges("gate", lambda s: "end" if s.get("status") else "search", {"end": END, "search": "search"})
-    graph.add_conditional_edges("search", lambda s: "recover" if s["mode"] == "full" else "answer",
+    graph.add_conditional_edges("search", lambda s: "recover" if s["mode"] == "full" and corrections else "answer",
                                 {"recover": "recover", "answer": "answer"})
     graph.add_edge("recover", "answer")
     graph.add_edge("answer", END)

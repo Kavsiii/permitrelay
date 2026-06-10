@@ -56,7 +56,8 @@ def main():
             raise ValueError("LOCAL_TOP_K needs to be between 1 and 10.")
         provider = gemini(os.getenv("GEMINI_API_KEY", ""), os.getenv("ANSWER_MODEL", "")) if args.live_answer else draft
         graph = build(Local(rows, args.fixture), reader(rows, "" if args.fixture else os.getenv("NOTICE_URL", "")),
-                      top=top, generator=provider)
+                      top=top, generator=provider, corrections=int(os.getenv("MAX_CORRECTIONS", "1")),
+                      redrafts=int(os.getenv("MAX_REDRAFTS", "1")))
         if args.command == "compare":
             output = comparison(graph)
         else:
