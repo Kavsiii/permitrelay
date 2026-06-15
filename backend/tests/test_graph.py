@@ -38,3 +38,9 @@ def test_notice_outage_and_unsupported_draft():
     held = make(generator=lambda *_: [{"line": "bogus", "claim": "invented"}]).invoke(BASE)
     assert held["status"] == "unsupported_draft"
     assert held["redrafts"] == 1 and not held["citations"]
+
+def test_disabled_correction_leaves_a_partial_answer():
+    graph = make(corrections=0)
+    result = graph.invoke(BASE)
+    assert result["status"] == "partial"
+    assert result["corrections"] == 0 and "notices" not in result["events"]
